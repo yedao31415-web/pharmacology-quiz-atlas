@@ -221,6 +221,16 @@ a{color:var(--jade);text-decoration:none}
 .exp-block.source p{font-size:12.5px;color:#36594f}
 .exp-block.note{background:#fdf0ec;border-color:#efc9c1}
 .exp-block.note h4{color:var(--cinnabar)}
+.exp-block.optnotes{background:#f3f8f4;border-color:#d2e4d8}
+.exp-block.optnotes h4{color:#2f5d4f}
+.optnotes ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.optnotes li{display:flex;align-items:flex-start;gap:8px;padding:7px 9px;border:1px solid #e8e1d4;border-radius:9px;background:#fffdf8}
+.optnotes li.ok{background:#ecf6ef;border-color:#c9e3d3}
+.optnotes .on-key{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;background:#e9e1d2;color:#6d5b3e}
+.optnotes li.ok .on-key{background:var(--jade);color:#fff}
+.optnotes .on-text{flex:1;min-width:0;font-size:12.5px;line-height:1.65;color:var(--ink-2);word-break:break-word}
+.optnotes .on-tag{flex:none;font-size:10px;line-height:1;padding:4px 6px;border-radius:999px;background:#efe8da;color:#7d6b4a;white-space:nowrap}
+.optnotes li.ok .on-tag{background:#d7ecdd;color:#2b604a}
 .sheet-card{padding:16px 16px 14px;position:sticky;top:22px}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .sheet-head b{font-family:var(--serif);font-size:14.5px}

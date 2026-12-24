@@ -498,5 +498,16 @@
   "emptyFields": 0,
   "answerTextConflicts": 0,
   "duplicateIds": 0
+ },
+ "optionNotes": {
+  "questions": 81,
+  "chapters": [
+   "ch02",
+   "ch03",
+   "ch04",
+   "ch20",
+   "ch22"
+  ],
+  "type": "objective-option-by-option"
  }
 }
