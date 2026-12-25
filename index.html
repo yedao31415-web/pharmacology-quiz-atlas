@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#1d443b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="药理刷题图谱：804 道药理期末复习题，支持章节/题型刷题、详细解析、易混易错点、错题本、学习统计与重点难点标记。">
-<title>药理刷题图谱 · 2026 期末复习</title>
+<meta name="description" content="青囊药笺：804 道药理期末复习题，支持章节/题型刷题、详细解析、易混易错点、错题本、学习统计与重点难点标记。">
+<title>青囊药笺 · 2026 期末复习</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
 :root{
@@ -470,7 +470,7 @@ body.in-session .mobile-top{display:none!important}
   <aside class="sidebar">
     <div class="brand">
       <span class="seal">药</span>
-      <div><b>药理刷题图谱</b><span>PHARMACOLOGY · 2026</span></div>
+      <div><b>青囊药笺</b><span>PHARMACOLOGY · 2026</span></div>
     </div>
     <nav class="nav" id="navMain" aria-label="主导航"></nav>
     <div class="side-foot">
@@ -484,7 +484,7 @@ body.in-session .mobile-top{display:none!important}
     <header class="mobile-top">
       <div class="mt-brand">
         <span class="seal">药</span>
-        <div><b>药理刷题图谱</b><span class="mt-sub">804 题 · 31 章</span></div>
+        <div><b>青囊药笺</b><span class="mt-sub">804 题 · 31 章</span></div>
       </div>
       <button class="icon-btn" data-action="share-btn" aria-label="分享"><svg class="ic"><use href="#i-share"/></svg></button>
       <button class="icon-btn" data-action="mobile-settings" aria-label="设置"><svg class="ic"><use href="#i-settings"/></svg></button>
@@ -597,7 +597,7 @@ function go(view){clearAutoNext();state.view=view;render();window.scrollTo(0,0);
 /* ---------- home ---------- */
 function homeView(){const o=overall();const today=(S.daily[todayKey()]||{t:0}).t;const goal=S.dailyGoal||30;const p=clamp(Math.round(today/goal*100),0,100);const cs=chapterStats();const weak=cs.filter(x=>x.done>0).sort((a,b)=>a.mastery-b.mastery).slice(0,3);const wrongList=Object.keys(S.records).filter(id=>S.records[id].inWrong&&!S.records[id].resolved&&QMAP.has(id)).sort((a,b)=>S.records[b].at-S.records[a].at).slice(0,4);
  const cont=S.session&&!S.session.finished;
- return '<div class="page-head"><div><div class="eyebrow">Pharmacology · Final Review</div><h1>药理刷题图谱</h1><div class="sub">以 Word 章节测验为骨，以学习通课件为镜。每一道解析都标注易混易错点与知识点来源。</div></div><div class="head-actions"><button class="btn ghost sm" data-action="open-share">'+ic('share','sm')+' 分享给朋友</button></div></div>'+
+ return '<div class="page-head"><div><div class="eyebrow">Pharmacology · Final Review</div><h1>青囊药笺</h1><div class="sub">以 Word 章节测验为骨，以学习通课件为镜。每一道解析都标注易混易错点与知识点来源。</div></div><div class="head-actions"><button class="btn ghost sm" data-action="open-share">'+ic('share','sm')+' 分享给朋友</button></div></div>'+
  '<section class="hero card"><div><div class="eyebrow">2026 期末 · 第 9 版配套</div><h1>把药理，读成一张图</h1><p class="lede"><b>'+DB.length+' 道</b>题 · <b>31 章</b> · 答案与解析逐题对齐学习通课件。支持章节与题型刷题、错题重刷、掌握度统计，以及重点/难点标记。</p><div class="hero-chips"><span class="chip">主 Word '+DB.filter(q=>q.source==='主Word').length+' 题</span><span class="chip gold">预习 Word '+DB.filter(q=>q.source==='预习Word').length+' 题</span><span class="chip cinnabar">课件习题 '+DB.filter(q=>q.source==='课件习题').length+' 题</span></div><div class="hero-actions"><button class="btn primary" data-action="'+(cont?'go-practice':'go')+'" data-view="practice">'+ic('book','sm')+(cont?'继续练习':'开始刷题')+'</button><button class="btn" data-action="go" data-view="wrong">'+ic('alert','sm')+' 错题重刷</button><button class="btn ghost" data-action="go" data-view="stats">'+ic('chart','sm')+' 看掌握度</button></div></div>'+
  '<div class="hero-ring" style="--p:'+p+'"><div class="ring-in"><b>'+today+'</b><span>/ '+goal+' 今日已刷</span><div class="ring-goal">'+(today>=goal?'今日目标达成':'保持节奏')+'</div></div></div></section>'+
  '<div class="quick-grid">'+
@@ -720,7 +720,7 @@ function settingsView(){const o=overall();const srcs=sourceStats();const types=t
  '<div><div class="card card-pad"><div class="card-title">'+ic('spark')+' 刷题偏好</div><div class="setting-row"><div class="sr-body"><b>答对自动下一题</b><span>客观题答对或主观题自评“掌握”后，1 秒自动进入下一题；答错或未掌握时停留，方便对照解析。跳转前可点“留在本题”取消当次跳转。</span></div><button class="btn sm '+(S.autoNext!==false?'primary':'')+'" data-action="toggle-autonext" aria-pressed="'+(S.autoNext!==false)+'">'+(S.autoNext!==false?'已开启':'已关闭')+'</button></div></div>'+
  '<div class="card card-pad" style="margin-top:16px"><div class="card-title">'+ic('download')+' 学习数据</div><div class="setting-row"><div class="sr-body"><b>已刷 '+o.done+' 题 · 作答 '+o.t+' 次</b><span>错题 '+o.wrong+' 题（待重刷 '+o.pending+'）· 重点 '+o.marksKey+' · 难点 '+o.marksHard+'</span></div></div><div class="setting-row"><div class="sr-body"><b>导出学习记录</b><span>生成 JSON 备份，可在另一台设备导入</span></div><button class="btn sm" data-action="export-progress">'+ic('download','sm')+' 导出</button></div><div class="setting-row"><div class="sr-body"><b>导入学习记录</b><span>选择之前导出的 JSON 备份文件，将覆盖当前进度</span></div><button class="btn sm" data-action="import-progress">'+ic('upload','sm')+' 导入</button><input type="file" id="importFile" accept="application/json,.json" class="sr-only"></div><div class="setting-row"><div class="sr-body"><b>重置全部进度</b><span>清空刷题记录、错题本、标记与统计；题库不受影响</span></div><button class="btn sm" data-action="reset-progress" style="color:var(--red);border-color:#e9c9c3">'+ic('trash','sm')+' 重置</button></div></div>'+
  '<div class="card card-pad" style="margin-top:16px"><div class="card-title">'+ic('share')+' 分享 / 手机端</div><p style="font-size:12.5px;color:var(--muted);line-height:1.75;margin-top:8px">本页面已适配手机：自动切换底部导航、单列卡片与全宽选项。分享按钮会调用系统分享面板或复制链接，并生成二维码，朋友在手机上即可直接刷题。</p><button class="btn primary block" data-action="open-share" style="margin-top:12px">'+ic('share','sm')+' 分享给朋友</button></div>'+
- '<div class="card card-pad" style="margin-top:16px"><div class="card-title">'+ic('info')+' 关于</div><p style="font-size:12.5px;color:var(--muted);line-height:1.75;margin-top:8px">药理刷题图谱 · 2026 期末复习版。题库、解析与知识点映射由学习通章节测验 Word、预习 Word、课件习题整理与学习通 PPT 整理。答案与解析仅供复习参考，争议题请以任课教师口径为准。</p></div></div></div>';
+ '<div class="card card-pad" style="margin-top:16px"><div class="card-title">'+ic('info')+' 关于</div><p style="font-size:12.5px;color:var(--muted);line-height:1.75;margin-top:8px">青囊药笺 · 2026 期末复习版。题库、解析与知识点映射由学习通章节测验 Word、预习 Word、课件习题整理与学习通 PPT 整理。答案与解析仅供复习参考，争议题请以任课教师口径为准。</p></div></div></div>';
 }
 
 /* ---------- modal ---------- */
@@ -731,14 +731,14 @@ function detailHtml(q){let opts='';if(q.options&&Object.keys(q.options).length){
 function openDetail(id){const q=QMAP.get(id);if(!q)return;openModal(detailHtml(q),true);}
 function openSheet(){if(!S.session)return;openModal('<div class="modal-head"><h3>答题卡</h3><button class="modal-close" data-action="close-modal">'+ic('x','sm')+'</button></div>'+sheetHtml(S.session,true));}
 function openShare(){const url=location.href.split('#')[0];const proto=location.protocol;
- openModal('<div class="modal-head"><h3>分享给朋友</h3><button class="modal-close" data-action="close-modal">'+ic('x','sm')+'</button></div><div class="share-card"><span class="sc-seal">药</span><div><b>药理刷题图谱</b><span>'+DB.length+' 道 · 31 章 · 解析 + 易混易错 + 课件来源</span></div></div><p style="margin-top:13px">把链接发给同学，手机打开即可刷题；学习进度保存在各自设备，互不影响。</p><div class="share-link-row"><input class="input" id="shareUrl" readonly value="'+esc(url)+'"><button class="btn primary sm" data-action="copy-link">'+ic('link','sm')+' 复制</button></div><div class="qr-wrap"><div class="qr-box" id="qrBox"></div><div class="qr-note"><b>手机扫码打开</b>'+(proto==='file:'?'当前是本地文件预览，发布为在线页面后会自动生成二维码；现在可复制链接。':'微信 / 浏览器扫一扫即可打开。若二维码未显示，请直接复制上方链接。')+'<br>支持 iOS / Android 浏览器，也可用系统“分享”发给好友。</div></div><div class="modal-actions"><button class="btn ghost" data-action="close-modal">关闭</button><button class="btn primary" data-action="native-share">'+ic('share','sm')+' 系统分享</button></div>');
+ openModal('<div class="modal-head"><h3>分享给朋友</h3><button class="modal-close" data-action="close-modal">'+ic('x','sm')+'</button></div><div class="share-card"><span class="sc-seal">药</span><div><b>青囊药笺</b><span>'+DB.length+' 道 · 31 章 · 解析 + 逐项辨析 + 课件来源</span></div></div><p style="margin-top:13px">把链接发给同学，手机打开即可刷题；学习进度保存在各自设备，互不影响。</p><div class="share-link-row"><input class="input" id="shareUrl" readonly value="'+esc(url)+'"><button class="btn primary sm" data-action="copy-link">'+ic('link','sm')+' 复制</button></div><div class="qr-wrap"><div class="qr-box" id="qrBox"></div><div class="qr-note"><b>手机扫码打开</b>'+(proto==='file:'?'当前是本地文件预览，发布为在线页面后会自动生成二维码；现在可复制链接。':'微信 / 浏览器扫一扫即可打开。若二维码未显示，请直接复制上方链接。')+'<br>支持 iOS / Android 浏览器，也可用系统“分享”发给好友。</div></div><div class="modal-actions"><button class="btn ghost" data-action="close-modal">关闭</button><button class="btn primary" data-action="native-share">'+ic('share','sm')+' 系统分享</button></div>');
  const box=document.getElementById('qrBox');if(proto!=='file:'&&window.QRCode&&box){try{box.innerHTML='';new QRCode(box,{text:url,width:144,height:144,colorDark:'#1d443b',colorLight:'#fffdf7',correctLevel:QRCode.CorrectLevel.M});}catch(e){box.innerHTML='<span style="font-size:11px;color:#999;text-align:center;padding:8px">二维码生成失败<br>请复制链接</span>';}}else if(box){box.innerHTML='<span style="font-size:11px;color:#999;text-align:center;padding:10px">'+(proto==='file:'?'上线后生成二维码':'二维码组件未加载')+'</span>';}}
 function confirmModal(title,msg,btnText,cb){window.__confirmCb=cb;openModal('<div class="modal-head"><h3>'+esc(title)+'</h3><button class="modal-close" data-action="close-modal">'+ic('x','sm')+'</button></div><p>'+esc(msg)+'</p><div class="modal-actions"><button class="btn ghost" data-action="close-modal">取消</button><button class="btn cinnabar" data-action="confirm-ok">'+esc(btnText||'确认')+'</button></div>');}
 
 /* ---------- actions ---------- */
 function copyLink(){const input=document.getElementById('shareUrl');const url=input?input.value:location.href.split('#')[0];const done=()=>toast('链接已复制，去发给朋友吧');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(()=>{if(input){input.select();document.execCommand('copy');done();}});}else if(input){input.select();document.execCommand('copy');done();}}
-function nativeShare(){const url=location.href.split('#')[0];if(navigator.share){navigator.share({title:'药理刷题图谱',text:'804 道药理期末复习题，含详细解析、易混易错点和学习通课件知识点来源。',url:url}).catch(()=>{});}else{copyLink();toast('当前浏览器不支持系统分享，已复制链接');}}
-function exportProgress(){const data=JSON.stringify({app:'药理刷题图谱',version:1,exportedAt:new Date().toISOString(),progress:S},null,2);const blob=new Blob([data],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='药理刷题图谱-学习记录.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('学习记录已导出');}
+function nativeShare(){const url=location.href.split('#')[0];if(navigator.share){navigator.share({title:'青囊药笺 · 药理期末刷题',text:'804 道药理期末复习题，含详细解析、逐项辨析、易混易错点和学习通课件知识点来源；答对自动下一题，答错停留看解析。',url:url}).catch(()=>{});}else{copyLink();toast('当前浏览器不支持系统分享，已复制链接');}}
+function exportProgress(){const data=JSON.stringify({app:'青囊药笺',version:1,exportedAt:new Date().toISOString(),progress:S},null,2);const blob=new Blob([data],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='青囊药笺-学习记录.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('学习记录已导出');}
 function importProgressFile(file){const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);const p=obj.progress||obj;if(!p||typeof p!=='object'||!p.records)throw new Error('bad');S=Object.assign(defaultS(),p,{draft:Object.assign(defaultS().draft,p.draft||{})});save();state.view='home';render();toast('学习记录已导入');}catch(e){toast('文件格式不正确，导入失败');}};reader.readAsText(file);}
 function toggleMark(id,kind){const m=S.marks[id]||{key:false,hard:false,at:0};m[kind]=!m[kind];m.at=Date.now();if(!m.key&&!m.hard)delete S.marks[id];else S.marks[id]=m;save();}
 
