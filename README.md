@@ -4,7 +4,7 @@
 
 > 804 道题 · 31 章 · 单文件 HTML · 桌面端 + 手机端 · 可分享给朋友
 
-**在线访问（手机可直接打开 / 分享给朋友）**：<https://yedao31415-web.github.io/pharmacology-quiz-atlas-v3/>
+**在线访问（手机可直接打开 / 分享给朋友）**：<https://yedao31415-web.github.io/pharmacology-quiz-atlas-v4/>
 
 ## 功能
 
